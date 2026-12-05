@@ -32,7 +32,7 @@ class LabelFieldType extends AbstractFieldType
         if (\is_bool($viewContext['value'])) {
             $viewContext['value'] = (int) $viewContext['value'];
         }
-        if (is_a($viewContext['value'], 'BackedEnum')) {
+        if ($viewContext['value'] instanceof \BackedEnum) {
             $viewContext['value'] = $viewContext['value']->value;
         }
         if (!\array_key_exists($viewContext['value'], $mappings)) {

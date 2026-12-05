@@ -173,14 +173,14 @@ class FileSubscriber
 
         if (!empty($mappedValue)) {
             $fileUploadConfig->classMetadata->setFieldValue($fileEntity, $fileUploadConfig->attribute->mappedBy, null);
-            $this->unlinkQueue[spl_object_hash($fileEntity)][$fileUploadConfig->property->getName()] = $mappedValue;
+            $this->unlinkQueue[spl_object_id($fileEntity)][$fileUploadConfig->property->getName()] = $mappedValue;
         }
     }
 
     private function removeUpload(object $fileEntity, FileUploadConfig $fileUploadConfig): void
     {
-        if (isset($this->unlinkQueue[spl_object_hash($fileEntity)][$fileUploadConfig->property->getName()])) {
-            $this->fileStorageManager->removeFile($fileUploadConfig, $this->unlinkQueue[spl_object_hash($fileEntity)][$fileUploadConfig->property->getName()]);
+        if (isset($this->unlinkQueue[spl_object_id($fileEntity)][$fileUploadConfig->property->getName()])) {
+            $this->fileStorageManager->removeFile($fileUploadConfig, $this->unlinkQueue[spl_object_id($fileEntity)][$fileUploadConfig->property->getName()]);
         }
         $fileUploadConfig->property->setValue($fileEntity, null);
     }

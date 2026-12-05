@@ -1,3 +1,9 @@
+6.5.1
+-----
+
+* Fixed PHP 8.6 & `doctrine/orm` 3.8 deprecations (`spl_object_hash()` in `FileSubscriber`, `Paginator::getQuery()`
+  in `DoctrineORMPaginator`, `is_a()` with a string in `LabelFieldType`)
+
 6.5.0
 -----
 

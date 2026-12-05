@@ -78,7 +78,8 @@ class DoctrineORMPaginator extends AbstractPaginator
     {
         $limitPerPage = 0 < $this->limitPerPage ? $this->limitPerPage : null;
 
-        $this->legacyPaginator->getQuery()
+        // The legacy paginator wraps this exact Query instance, so configuring it here applies to the paginator too.
+        $this->query
             ->setFirstResult(null !== $limitPerPage ? $this->getOffset() : 0)
             ->setMaxResults($limitPerPage);
     }
