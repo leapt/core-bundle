@@ -22,7 +22,7 @@ final class PaginatorThemeTokenParserTest extends TestCase
      * @param class-string<Node> $expectedResourcesClass
      */
     #[DataProvider('provideTemplates')]
-    public function testParse(string $template, string $expectedResourcesClass, ?int $expectedResourcesCount): void
+    public function testParse(string $template, string $expectedResourcesClass, ?int $expectedResourcesCount, bool $expectedOnly = false): void
     {
         $env = new Environment(new ArrayLoader());
         $env->addExtension(new PaginatorExtension('@LeaptCore/Paginator/paginator_default_layout.html.twig', new RequestStack()));
@@ -32,6 +32,8 @@ final class PaginatorThemeTokenParserTest extends TestCase
         self::assertInstanceOf(PaginatorThemeNode::class, $node);
         self::assertInstanceOf(ContextVariable::class, $node->getNode('paginator'));
         self::assertSame('paginator', $node->getNode('paginator')->getAttribute('name'));
+
+        self::assertSame($expectedOnly, $node->getAttribute('only'));
 
         $resources = $node->getNode('resources');
         self::assertInstanceOf($expectedResourcesClass, $resources);
@@ -47,6 +49,7 @@ final class PaginatorThemeTokenParserTest extends TestCase
         yield 'multiple resources' => ["{% paginator_theme paginator 'first.html.twig' 'second.html.twig' %}", ArrayExpression::class, 2];
         yield 'with array' => ["{% paginator_theme paginator with ['first.html.twig', 'second.html.twig'] %}", ArrayExpression::class, 2];
         yield 'with variable' => ["{% paginator_theme paginator with themes %}", ContextVariable::class, null];
+        yield 'with only' => ["{% paginator_theme paginator with ['theme.html.twig'] only %}", ArrayExpression::class, 1, true];
     }
 
     private function findPaginatorThemeNode(Node $node): ?PaginatorThemeNode

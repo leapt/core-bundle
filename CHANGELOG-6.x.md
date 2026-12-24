@@ -2,6 +2,16 @@
 -----
 
 * Added support for Twig 4
+* Bumped the minimum required version of Twig to 3.29
+* Fixed the `datalist_theme` & `paginator_theme` Twig tags crashing when a block is not defined in the first theme
+* The `datalist_theme` & `paginator_theme` Twig tags now behave like Symfony's `form_theme`:
+    * **Changed behavior**: when several themes define the same block, the last theme now takes precedence instead of
+      the first one
+    * **Changed behavior**: the most specific block is now used, whichever theme defines it (including the default one)
+    * The default theme is used for blocks that are not defined in the given themes; use the `only` keyword to disable
+      it (`{% datalist_theme datalist with ['theme.html.twig'] only %}`)
+    * A block can now call a block defined in another theme
+    * A single theme can be passed as a string after `with`
 
 6.5.1
 -----

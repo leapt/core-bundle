@@ -11,9 +11,9 @@ use Twig\Node\Node;
 #[YieldReady]
 class PaginatorThemeNode extends Node
 {
-    public function __construct(Node $paginator, Node $resources, int $lineno)
+    public function __construct(Node $paginator, Node $resources, int $lineno, bool $only = false)
     {
-        parent::__construct(['paginator' => $paginator, 'resources' => $resources], [], $lineno);
+        parent::__construct(['paginator' => $paginator, 'resources' => $resources], ['only' => $only], $lineno);
     }
 
     public function compile(Compiler $compiler): void
@@ -24,6 +24,8 @@ class PaginatorThemeNode extends Node
             ->subcompile($this->getNode('paginator'))
             ->raw(', ')
             ->subcompile($this->getNode('resources'))
+            ->raw(', ')
+            ->raw($this->getAttribute('only') ? 'false' : 'true')
             ->raw(");\n");
     }
 }
