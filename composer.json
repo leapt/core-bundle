@@ -63,7 +63,7 @@
         "symfony/translation": "^7.4 || ^8.0",
         "symfony/twig-bundle": "^7.4 || ^8.0",
         "symfony/validator": "^7.4 || ^8.0",
-        "twig/twig": "^3.23 || ^4.0"
+        "twig/twig": "^3.29 || ^4.0"
     },
     "require-dev": {
         "doctrine/data-fixtures": "^1.6 || ^2.2",

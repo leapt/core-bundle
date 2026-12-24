@@ -64,6 +64,19 @@ You can override the pagination template locally (like you would do for form the
 {% paginator_theme paginator '@LeaptCore/Paginator/paginator_bootstrap5_layout.html.twig' %}
 ```
 
+As with form themes, your theme only has to define the blocks you want to customize: the default theme is used for the
+other ones. You can also use several themes, in which case the last one takes precedence:
+
+```twig
+{% paginator_theme paginator 'base_theme.html.twig' 'my_theme.html.twig' %}
+```
+
+Use the `only` keyword if you don't want to fall back to the default theme:
+
+```twig
+{% paginator_theme paginator with ['my_theme.html.twig'] only %}
+```
+
 Or globally, in the configuration:
 
 ```yaml

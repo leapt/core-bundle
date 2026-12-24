@@ -5,20 +5,20 @@ declare(strict_types=1);
 namespace Leapt\CoreBundle\Twig\Extension;
 
 use Leapt\CoreBundle\Paginator\PaginatorInterface;
+use Leapt\CoreBundle\Twig\ThemeRenderer;
 use Leapt\CoreBundle\Twig\TokenParser\PaginatorThemeTokenParser;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
-use Twig\Template;
 use Twig\TwigFunction;
 
 class PaginatorExtension extends AbstractExtension
 {
-    private \SplObjectStorage $themes;
+    private ThemeRenderer $themeRenderer;
 
-    public function __construct(private string $template, private RequestStack $requestStack)
+    public function __construct(string $template, private RequestStack $requestStack)
     {
-        $this->themes = new \SplObjectStorage();
+        $this->themeRenderer = new ThemeRenderer($template);
     }
 
     public function getFunctions(): array
@@ -48,46 +48,18 @@ class PaginatorExtension extends AbstractExtension
             'route_params' => $newRouteParams,
         ];
 
-        return $this->renderBlock($env, $paginator, [$blockName], $context);
+        return $this->themeRenderer->renderBlock($env, $paginator, [$blockName], $context);
     }
 
     public function setTemplate(string $template): self
     {
-        $this->template = $template;
+        $this->themeRenderer->setDefaultTheme($template);
 
         return $this;
     }
 
-    public function setTheme(PaginatorInterface $paginator, $ressources): void
+    public function setTheme(PaginatorInterface $paginator, mixed $ressources, bool $useDefaultTheme = true): void
     {
-        $this->themes[$paginator] = $ressources;
-    }
-
-    private function getTemplatesForPaginator(PaginatorInterface $paginator): array
-    {
-        if (isset($this->themes[$paginator])) {
-            return $this->themes[$paginator];
-        }
-
-        return [$this->template];
-    }
-
-    private function renderBlock(Environment $env, PaginatorInterface $paginator, array $blockNames, array $context = []): string
-    {
-        $paginatorTemplates = $this->getTemplatesForPaginator($paginator);
-        foreach ($paginatorTemplates as $template) {
-            if (!$template instanceof Template) {
-                $template = $env->load($template);
-            }
-            do {
-                foreach ($blockNames as $blockName) {
-                    if ($template->hasBlock($blockName, $context)) {
-                        return $template->renderBlock($blockName, $context);
-                    }
-                }
-            } while (false !== ($template = $template->getParent($context)));
-        }
-
-        throw new \Exception(\sprintf('No block found (tried to find %s)', implode(',', $blockNames)));
+        $this->themeRenderer->setTheme($paginator, $ressources, $useDefaultTheme);
     }
 }

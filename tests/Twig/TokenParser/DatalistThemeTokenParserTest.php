@@ -22,7 +22,7 @@ final class DatalistThemeTokenParserTest extends TestCase
      * @param class-string<Node> $expectedResourcesClass
      */
     #[DataProvider('provideTemplates')]
-    public function testParse(string $template, string $expectedResourcesClass, ?int $expectedResourcesCount): void
+    public function testParse(string $template, string $expectedResourcesClass, ?int $expectedResourcesCount, bool $expectedOnly = false): void
     {
         $env = new Environment(new ArrayLoader());
         $env->addExtension(new DatalistExtension(new RequestStack()));
@@ -32,6 +32,8 @@ final class DatalistThemeTokenParserTest extends TestCase
         self::assertInstanceOf(DatalistThemeNode::class, $node);
         self::assertInstanceOf(ContextVariable::class, $node->getNode('datalist'));
         self::assertSame('datalist', $node->getNode('datalist')->getAttribute('name'));
+
+        self::assertSame($expectedOnly, $node->getAttribute('only'));
 
         $resources = $node->getNode('resources');
         self::assertInstanceOf($expectedResourcesClass, $resources);
@@ -47,6 +49,7 @@ final class DatalistThemeTokenParserTest extends TestCase
         yield 'multiple resources' => ["{% datalist_theme datalist 'first.html.twig' 'second.html.twig' %}", ArrayExpression::class, 2];
         yield 'with array' => ["{% datalist_theme datalist with ['first.html.twig', 'second.html.twig'] %}", ArrayExpression::class, 2];
         yield 'with variable' => ["{% datalist_theme datalist with themes %}", ContextVariable::class, null];
+        yield 'with only' => ["{% datalist_theme datalist with ['theme.html.twig'] only %}", ArrayExpression::class, 1, true];
     }
 
     private function findDatalistThemeNode(Node $node): ?DatalistThemeNode

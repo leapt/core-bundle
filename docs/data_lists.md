@@ -119,6 +119,19 @@ And like the Paginator component, you can override it using a Twig tag:
 {% datalist_theme datalist '@LeaptCore/Datalist/datalist_bootstrap5_grid_layout.html.twig' %}
 ```
 
+As with form themes, your theme only has to define the blocks you want to customize: the default theme is used for the
+other ones. You can also use several themes, in which case the last one takes precedence:
+
+```twig
+{% datalist_theme datalist 'base_theme.html.twig' 'my_theme.html.twig' %}
+```
+
+Use the `only` keyword if you don't want to fall back to the default theme:
+
+```twig
+{% datalist_theme datalist with ['my_theme.html.twig'] only %}
+```
+
 Don't hesitate to create your own to adapt it to your layout/styles.
 
 ## Available Field types
