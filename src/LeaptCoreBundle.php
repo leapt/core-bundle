@@ -40,7 +40,7 @@ class LeaptCoreBundle extends AbstractBundle
     {
         $container->import('../config/services.php');
 
-        $this->configureDatalist($builder);
+        $this->configureDatalist($builder, $config);
         $this->configureEasyAdmin($container);
         $this->configureFacebook($builder, $config);
         $this->configureGoogle($builder, $config);
@@ -51,8 +51,10 @@ class LeaptCoreBundle extends AbstractBundle
         $this->configureUploads($builder, $config);
     }
 
-    private function configureDatalist(ContainerBuilder $builder): void
+    private function configureDatalist(ContainerBuilder $builder, array $config): void
     {
+        $builder->setParameter('leapt_core.datalist.themes', $config['datalist']['themes']);
+
         // Auto-register Datalist types
         $builder->registerForAutoconfiguration(ActionTypeInterface::class)
             ->addTag('leapt_core.datalist.action_type');

@@ -79,9 +79,23 @@ final class ThemeTest extends TestCase
         self::assertSame('second', $this->paginatorExtension->renderPaginatorWidget($env, $paginator));
     }
 
-    private function render(string $tag, string $themes): string
+    #[DataProvider('provideDatalistDefaultThemes')]
+    public function testDatalistDefaultThemes(array $defaultThemes, string $themes, string $expected): void
     {
-        $env = $this->createEnvironment();
+        self::assertSame($expected, $this->render('datalist', $themes, $defaultThemes));
+    }
+
+    public static function provideDatalistDefaultThemes(): iterable
+    {
+        yield 'last default theme takes precedence' => [['default', 'first', 'second'], "'empty'", 'second'];
+        yield 'block missing from a default theme' => [['default', 'first', 'empty'], "'empty'", 'first'];
+        yield 'local theme takes precedence' => [['default', 'first'], "'second'", 'second'];
+        yield 'only ignores the default themes' => [['default', 'specific'], "with 'first' only", 'first'];
+    }
+
+    private function render(string $tag, string $themes, ?array $datalistDefaultThemes = null): string
+    {
+        $env = $this->createEnvironment($datalistDefaultThemes);
         $subject = 'paginator' === $tag ? new ArrayPaginator([1]) : $this->createDatalist();
 
         return $env
@@ -101,7 +115,7 @@ final class ThemeTest extends TestCase
             ->getDatalist();
     }
 
-    private function createEnvironment(): Environment
+    private function createEnvironment(?array $datalistDefaultThemes = null): Environment
     {
         $block = static fn(string $content): string => implode('', array_map(
             static fn(string $name): string => \sprintf('{%% block %s %%}%s{%% endblock %%}', $name, $content),
@@ -124,7 +138,9 @@ final class ThemeTest extends TestCase
             'specific'                                           => '{% block _datalist_datalist %}specific{% endblock %}',
         ]));
         $env->addExtension($this->paginatorExtension);
-        $env->addExtension(new DatalistExtension($requestStack));
+        $env->addExtension(null === $datalistDefaultThemes
+            ? new DatalistExtension($requestStack)
+            : new DatalistExtension($requestStack, $datalistDefaultThemes));
 
         return $env;
     }

@@ -18,7 +18,7 @@ class PaginatorExtension extends AbstractExtension
 
     public function __construct(string $template, private RequestStack $requestStack)
     {
-        $this->themeRenderer = new ThemeRenderer($template);
+        $this->themeRenderer = new ThemeRenderer([$template]);
     }
 
     public function getFunctions(): array
@@ -53,7 +53,7 @@ class PaginatorExtension extends AbstractExtension
 
     public function setTemplate(string $template): self
     {
-        $this->themeRenderer->setDefaultTheme($template);
+        $this->themeRenderer->setDefaultThemes([$template]);
 
         return $this;
     }

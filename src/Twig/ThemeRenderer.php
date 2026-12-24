@@ -9,7 +9,7 @@ use Twig\Environment;
 
 /**
  * Renders the blocks of themable objects (datalists & paginators), following the same rules as Symfony form themes:
- * the last theme takes precedence, and the default theme is used for the blocks the other themes don't define.
+ * the last theme takes precedence, and the default themes are used for the blocks the other themes don't define.
  *
  * @internal
  */
@@ -27,15 +27,21 @@ final class ThemeRenderer
 
     private ?Environment $env = null;
 
-    public function __construct(private string $defaultTheme)
+    /**
+     * @param string[] $defaultThemes
+     */
+    public function __construct(private array $defaultThemes)
     {
         $this->themes = new \WeakMap();
         $this->chains = new \WeakMap();
     }
 
-    public function setDefaultTheme(string $defaultTheme): void
+    /**
+     * @param string[] $defaultThemes
+     */
+    public function setDefaultThemes(array $defaultThemes): void
     {
-        $this->defaultTheme = $defaultTheme;
+        $this->defaultThemes = $defaultThemes;
         $this->chains = new \WeakMap();
     }
 
@@ -73,11 +79,10 @@ final class ThemeRenderer
         }
 
         [$themes, $useDefaultTheme] = $this->themes[$subject] ?? [[], true];
-        $themes = array_reverse($themes);
         if ($useDefaultTheme) {
-            $themes[] = $this->defaultTheme;
+            $themes = [...$this->defaultThemes, ...$themes];
         }
 
-        return $this->chains[$subject] = new BlockChain($env, $themes);
+        return $this->chains[$subject] = new BlockChain($env, array_reverse($themes));
     }
 }

@@ -24,9 +24,12 @@ final class DatalistExtension extends AbstractExtension
 
     private ThemeRenderer $themeRenderer;
 
-    public function __construct(private RequestStack $requestStack)
+    /**
+     * @param string[] $defaultThemes Themes applied to all the datalists, the last one takes precedence
+     */
+    public function __construct(private RequestStack $requestStack, array $defaultThemes = [self::DEFAULT_THEME])
     {
-        $this->themeRenderer = new ThemeRenderer(self::DEFAULT_THEME);
+        $this->themeRenderer = new ThemeRenderer($defaultThemes);
     }
 
     public function getFunctions(): array
