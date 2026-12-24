@@ -59,6 +59,7 @@ nav:
     - rss_feeds.md
     - sitemaps.md
     - navigation_helper.md
+    - umami.md
     - utilities.md
     - validators.md
     - twig_extensions.md

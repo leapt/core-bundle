@@ -12,6 +12,7 @@ The Leapt Core bundle is a bundle used to help with some repetitive tasks, inclu
 - [RSS feed generation](rss_feeds.md)
 - [SEO-related tasks (sitemaps, etc)](sitemaps.md)
 - [Twig extensions](twig_extensions.md)
+- [Umami tracking script](umami.md)
 - [Utilities](utilities.md)
 - [Validators: Recaptcha, Slug](validators.md)
 

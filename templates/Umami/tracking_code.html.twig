@@ -1,0 +1,6 @@
+<script defer src="{{ url }}/script.js" data-website-id="{{ website_id }}"
+    {%- if domains %} data-domains="{{ domains }}"{% endif %}
+    {%- if performance %} data-performance="true"{% endif %}
+    {%- if exclude_search %} data-exclude-search="true"{% endif %}
+    {%- if exclude_hash %} data-exclude-hash="true"{% endif %}
+    {%- if do_not_track %} data-do-not-track="true"{% endif %}></script>

@@ -1,3 +1,9 @@
+6.7.0
+-----
+
+* Added the `umami_tracking_code` Twig function & the `leapt_core.umami` configuration, to add the Umami tracking
+  script to your templates
+
 6.6.0
 -----
 

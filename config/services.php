@@ -30,6 +30,7 @@ use Leapt\CoreBundle\Twig\Extension\PaginatorExtension;
 use Leapt\CoreBundle\Twig\Extension\QrCodeExtension;
 use Leapt\CoreBundle\Twig\Extension\SiteExtension;
 use Leapt\CoreBundle\Twig\Extension\TextExtension;
+use Leapt\CoreBundle\Twig\Extension\UmamiExtension;
 use Leapt\CoreBundle\Validator\Constraints\RecaptchaV3Validator;
 use Leapt\CoreBundle\Validator\Constraints\RecaptchaValidator;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -175,6 +176,16 @@ return static function (ContainerConfigurator $container): void {
             ->tag('twig.extension')
 
         ->set(TextExtension::class)
+            ->tag('twig.extension')
+
+        ->set(UmamiExtension::class)
+            ->arg('$url', param('leapt_core.umami.url'))
+            ->arg('$websiteId', param('leapt_core.umami.website_id'))
+            ->arg('$domains', param('leapt_core.umami.domains'))
+            ->arg('$performance', param('leapt_core.umami.performance'))
+            ->arg('$excludeSearch', param('leapt_core.umami.exclude_search'))
+            ->arg('$excludeHash', param('leapt_core.umami.exclude_hash'))
+            ->arg('$doNotTrack', param('leapt_core.umami.do_not_track'))
             ->tag('twig.extension')
 
         // Validators

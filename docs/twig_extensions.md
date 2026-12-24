@@ -174,6 +174,7 @@ Multibyte safe equivalent of PHP's native `lcfirst` function.
 * [Messenger worker status](messenger.md)
 * [Navigation helper](navigation_helper.md)
 * [Paginator](paginator.md)
+* [Umami](umami.md)
 
 More filters & functions exist but are not documented yet. You can find them in the following files:
 

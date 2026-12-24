@@ -36,6 +36,17 @@ final class LeaptCoreTestingKernel extends Kernel
             'test' => true,
             'messenger' => ['enabled' => true],
         ]);
+        if ('umami' === $container->env()) {
+            $container->extension('leapt_core', [
+                'umami' => [
+                    'url' => '%env(UMAMI_URL)%',
+                    'website_id' => '%env(UMAMI_WEBSITE_ID)%',
+                    'domains' => '%env(UMAMI_DOMAINS)%',
+                    'performance' => '%env(bool:UMAMI_PERFORMANCE)%',
+                    'exclude_hash' => '%env(bool:UMAMI_EXCLUDE_HASH)%',
+                ],
+            ]);
+        }
         $container->services()->set('logger', NullLogger::class);
         $container->services()->set(NewsFeed::class)
             ->tag('leapt_core.feed', ['alias' => 'news']);
