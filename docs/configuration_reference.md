@@ -37,4 +37,12 @@ leapt_core:
             host: null
             port: null
             auth: null
+    umami:
+        url: null
+        website_id: null
+        domains: null
+        performance: false
+        exclude_search: false
+        exclude_hash: false
+        do_not_track: true
 ```

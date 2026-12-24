@@ -94,6 +94,20 @@ return static function (DefinitionConfigurator $definition): void {
                 ->end()
             ->end()
 
+            // Umami
+            ->arrayNode('umami')
+                ->addDefaultsIfNotSet()
+                ->children()
+                    ->scalarNode('url')->defaultNull()->end()
+                    ->scalarNode('website_id')->defaultNull()->end()
+                    ->scalarNode('domains')->defaultNull()->end()
+                    ->booleanNode('performance')->defaultFalse()->end()
+                    ->booleanNode('exclude_search')->defaultFalse()->end()
+                    ->booleanNode('exclude_hash')->defaultFalse()->end()
+                    ->booleanNode('do_not_track')->defaultTrue()->end()
+                ->end()
+            ->end()
+
             // Uploads
             ->scalarNode('upload_dir')->defaultValue('%kernel.project_dir%/public')->end()
         ->end()

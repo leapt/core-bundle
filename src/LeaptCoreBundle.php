@@ -48,6 +48,7 @@ class LeaptCoreBundle extends AbstractBundle
         $this->configureMessenger($container);
         $this->configurePaginator($builder, $config);
         $this->configureRecaptcha($builder, $config);
+        $this->configureUmami($builder, $config);
         $this->configureUploads($builder, $config);
     }
 
@@ -128,6 +129,13 @@ class LeaptCoreBundle extends AbstractBundle
             foreach ($config['recaptcha'] as $key => $value) {
                 $builder->setParameter('leapt_core.recaptcha.' . $key, $value);
             }
+        }
+    }
+
+    private function configureUmami(ContainerBuilder $builder, array $config): void
+    {
+        foreach ($config['umami'] as $key => $value) {
+            $builder->setParameter('leapt_core.umami.' . $key, $value);
         }
     }
 
