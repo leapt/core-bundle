@@ -17,14 +17,14 @@ There are three options available to set in your configuration:
 ```yaml
 leapt_core:
     honeypot:
-        enabled_globally: false
+        enable_globally: false
         input_name: repeat_email
         css_class: d-none
 ```
 
 | Name             | Type   | Default value | Description                                                          |
 |------------------|--------|---------------|----------------------------------------------------------------------|
-| enabled_globally | bool   | false         | Enable the honeypot globally for all forms.                          |
+| enable_globally  | bool   | false         | Enable the honeypot globally for all forms.                          |
 | input_name       | string | repeat_email  | The field name that will be used on render.                          |
 | css_class        | string | d-none        | The CSS class that will be used to hide the input for regular users. |
 

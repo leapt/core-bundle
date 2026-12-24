@@ -19,15 +19,15 @@ leapt_core:
     paginator:
         template: '@LeaptCore/Paginator/paginator_default_layout.html.twig'
     honeypot:
-        enabled_globally: false
-        field_name: repeat_email
+        enable_globally: false
+        input_name: repeat_email
         css_class: d-none
     recaptcha:
         public_key:  'your_public_key'
         private_key: 'your_private_key'
         enabled: true
         verify_host: false
-        locale_key: '%kernel.default_locale'
+        locale_key: '%kernel.default_locale%'
         locale_from_request: false
         ajax: false
         api_host: www.google.com
