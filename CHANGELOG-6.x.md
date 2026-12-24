@@ -1,3 +1,8 @@
+6.6.0
+-----
+
+* Added support for Twig 4
+
 6.5.1
 -----
 
