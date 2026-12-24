@@ -2,6 +2,7 @@
 -----
 
 * Added support for Twig 4
+* Added the `leapt_core.datalist.themes` configuration, to define the themes applied to all the datalists
 * Bumped the minimum required version of Twig to 3.29
 * Fixed the `datalist_theme` & `paginator_theme` Twig tags crashing when a block is not defined in the first theme
 * The `datalist_theme` & `paginator_theme` Twig tags now behave like Symfony's `form_theme`:

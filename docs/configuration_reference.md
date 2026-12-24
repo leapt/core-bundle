@@ -4,6 +4,9 @@
 # config/packages/leapt_core.yaml
 leapt_core:
     upload_dir: '%kernel.project_dir%/public'
+    datalist:
+        themes:
+            - '@LeaptCore/Datalist/datalist_grid_layout.html.twig'
     google_analytics: # deprecated since 6.5, will be removed in 7.0
         tracking_id: null
         domain_name: auto

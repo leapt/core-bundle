@@ -7,6 +7,22 @@ use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 return static function (DefinitionConfigurator $definition): void {
     $definition->rootNode()
         ->children()
+            // Datalist
+            ->arrayNode('datalist')
+                ->addDefaultsIfNotSet()
+                ->children()
+                    ->arrayNode('themes')
+                        ->addDefaultChildrenIfNoneSet()
+                        ->scalarPrototype()->defaultValue('@LeaptCore/Datalist/datalist_grid_layout.html.twig')->end()
+                        ->example(['@LeaptCore/Datalist/datalist_bootstrap5_grid_layout.html.twig', 'my_theme.html.twig'])
+                        ->validate()
+                            ->ifTrue(static fn(array $themes): bool => !\in_array('@LeaptCore/Datalist/datalist_grid_layout.html.twig', $themes, true))
+                            ->then(static fn(array $themes): array => ['@LeaptCore/Datalist/datalist_grid_layout.html.twig', ...$themes])
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+
             // Facebook
             ->arrayNode('facebook')
             ->setDeprecated('leapt/core-bundle', '6.5', 'The "%node%" option at path "%path%" is deprecated and will be removed in 7.0, as the Facebook SDK integration relies on an outdated SDK version.')

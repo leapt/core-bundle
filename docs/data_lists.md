@@ -132,6 +132,21 @@ Use the `only` keyword if you don't want to fall back to the default theme:
 {% datalist_theme datalist with ['my_theme.html.twig'] only %}
 ```
 
+You can also define the themes to apply to all your data lists, in the configuration:
+
+```yaml
+# config/packages/leapt_core.yaml
+leapt_core:
+    datalist:
+        themes:
+            - '@LeaptCore/Datalist/datalist_bootstrap5_grid_layout.html.twig'
+            - 'my_theme.html.twig'
+```
+
+As with Twig's `form_themes` option, the last theme takes precedence, and the default theme is always used for the
+blocks your themes don't define. The themes set with the `datalist_theme` tag take precedence over the ones of the
+configuration, which are all ignored if you use the `only` keyword.
+
 Don't hesitate to create your own to adapt it to your layout/styles.
 
 ## Available Field types

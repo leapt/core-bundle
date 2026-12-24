@@ -137,6 +137,7 @@ return static function (ContainerConfigurator $container): void {
         // Twig extensions
         ->set(DatalistExtension::class)
             ->arg('$requestStack', service('request_stack'))
+            ->arg('$defaultThemes', param('leapt_core.datalist.themes'))
             ->tag('twig.extension')
 
         ->set(DateExtension::class)
